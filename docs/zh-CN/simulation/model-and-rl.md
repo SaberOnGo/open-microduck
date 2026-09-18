@@ -122,27 +122,14 @@ body-pose command           6
 
 具体范围应读取当前 upstream env config，避免把一次版本中的数字永久复制成固定规格。
 
-## 软件在环的 MuJoCo Body
 
-官方公开的 `microduck_rl/develop` 现在已经包含 `duck-body`，可以通过 TCP 提供一个 MuJoCo 机体，并支持自定义 scene：
+## 当前主线：真实控制栈仿真
 
-```bash
-uv run duck-body --scene path/to/scene.xml
-```
+截至 2026-09-18，`robotd --sim HOST:PORT` 已在官方 `main`。`scripts/duck-sim` 将真实控制循环、策略和 IPC 接到 MuJoCo 机体，并提供多机容器与模拟传感器入口。
 
-这意味着 MuJoCo body 不再只能作为“训练环境”使用；它也可以放到真实控制软件所使用的 hardware-I/O 边界下面。
+仿真可以检查控制软件，不能验证物理总线、BLE 射频及硬件驱动。本项目已核对源码，尚未实际运行本轮新功能。
 
-对应的 daemon 侧实现目前位于官方公开分支：
-
-```text
-pollen-robotics/microduck: sim-remote-io
-```
-
-这个分支通过 `robotd --sim HOST:PORT` 使用 remote `RobotIo`。
-
-截至 **2026-09-03**，daemon 侧这部分**还没有合并到 `microduck/main`**。因此正确标签应该是“官方公开上游实验路径”，而不是稳定发布功能。
-
-如果想用小白方式理解“哪些硬件参数可以改、哪些 Microduck 软件接口应该保持不变”，看[硬件变体仿真](hardware-variant-simulation.md)。
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## ONNX 导出
 
@@ -180,7 +167,7 @@ checkpoint + training normalizer
 
 - https://github.com/pollen-robotics/microduck_rl
 - https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md
 - https://github.com/Rhoban/bam
 
 ## 相关文档

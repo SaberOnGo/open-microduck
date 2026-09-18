@@ -2,6 +2,9 @@
 
 **English** | [简体中文](../zh-CN/README.md)
 
+
+[Latest progress: phone control, mainline simulation and multi-duck environments](upstream/latest-progress.md)
+
 OpenMicroDuck is organized for two kinds of readers:
 
 1. people who want to understand Microduck quickly;
@@ -83,3 +86,5 @@ Which facts are confirmed, inferred or still unknown?
 Detailed reference pages may still contain dense tables, but the first section should explain the subject without requiring specialist vocabulary.
 
 Core official sources last checked: **2026-09-03**. The broader community-repository discovery snapshot remains **2026-08-31**.
+
+- [Replica implementation and acceptance](hardware/replica-integration-guide.md)

@@ -1,84 +1,78 @@
-# 来源与许可证说明
+# 来源与许可证
 
-> 本文是项目维护说明，不构成法律意见。复制、修改或再分发第三方内容前，应检查当时 upstream 的实际 LICENSE / NOTICE 和文件级许可。
+核查日期：2026-09-18。OpenMicroDuck 是独立研究项目，不代表原厂或下列作者；商标归各自权利人。
 
-## 项目身份
+## 本次吸收资料
 
-OpenMicroDuck 是独立、非官方的研究项目，与 Pollen Robotics、Hugging Face 不存在隶属、授权、赞助或官方合作关系。
+| 编号 | 来源、作者与固定版本 | 使用范围与许可 |
+|---|---|---|
+| C01 | [fanhao375 / microduck-replica](https://github.com/fanhao375/microduck-replica/tree/3599731c250a06648e18ca9fb1453b8a88410769)；作者及参与者见该版本 NOTICE | 装配/BOM 推导、HD-1910 适配、训练前数据和调试经验；文档及几何衍生内容为 CC BY-NC-SA 4.0，脚本为 Apache-2.0，具体文件以 LICENSE/NOTICE 为准 |
+| H01 | [Pollen Robotics / RPI Robot HAT](https://github.com/pollen-robotics/elec_RPI_Robot_HAT/tree/88d51faf7f5fcc845d2e3b42d4f05ebb98b963b9) | 已核查 KiCad 工程、production 文件清单和 Apache-2.0 LICENSE；未导入工程文件 |
+| O01 | [Pollen Robotics / microduck](https://github.com/pollen-robotics/microduck) | 官方软件与协议参考；Apache-2.0；各技术页保留其源码基线 |
+| O02 | [Pollen Robotics / microduck_rl](https://github.com/pollen-robotics/microduck_rl) | 官方仿真与策略参考；代码 Apache-2.0，模型另有 README 中的 CC BY-SA-NC 声明，不能用代码许可覆盖模型 |
 
-Microduck 名称、商标和相关品牌资产归各自权利人所有。本仓库使用 Microduck 名称是为了标识研究、互操作与文档对象，并不表示官方身份。
+C01 核查文件：`LICENSE`、`NOTICE.md`、`README.md`、`software/README.md`、`docs/HD-1910训练前数据清单.md`、`docs/硬件入门.md`、`调试记录.md`。本次改动：重新组织为实施与验收表，删去采购宣传与未经本项目验证的性能承诺，保留第三方报告/待实测标签；未复制代码、CAD、照片、PCB 或软件安装包。
 
-## 官方软件
+以下页面包含 C01 资料的改写整理，其相关改编内容按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 提供：中英文 `hardware/replica-integration-guide.md`、`hardware/community-bom-reconstruction.md` 中的社区重建部分。作者署名见 C01；OpenMicroDuck 负责本次整理。此许可要求署名、非商业使用和相同方式共享，不授予商标权，也不改变其它文件的许可。
 
-官方 `pollen-robotics/microduck` 仓库当前使用 **Apache License 2.0**：
+## 官方进展核查记录
 
-https://github.com/pollen-robotics/microduck
+- [daemon-v0.14.1 发布说明](https://github.com/pollen-robotics/microduck/releases/tag/daemon-v0.14.1)：2026-09-17 发布；手机起立/启动策略、手柄重连与 App 文档。
+- [主线仿真说明](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md)：单机、多机容器、模拟传感器及硬件验证边界；同版本 `robotd/src/main.rs` 已核对 `sim` 参数与 RemoteIo。
+- [手机 App 设计](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/design/mobile-app.md)：built 状态、BLE/WebRTC 分工；[电脑端控制工具](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/duckctl.md)。
+- [RL 基线](https://github.com/pollen-robotics/microduck_rl/tree/cb70b792312d559a4da09064d92009079671815f)：核对 README、任务文件清单与 pyproject.toml；Python 3.12、61/14 契约与发布链路。未声称训练或真机复验通过。
 
-软件 Apache-2.0 并不自动授予第三方商标权，也不等于未公开的机械/电子设计文件获得开放许可。
+## 历史社区资料索引
 
-## 官方 RL 仓库与 3D 资产
+以下为既有文档中集中迁入的来源；除 C01 外，本轮未重新验证其当前状态或许可，不作为兼容性背书。
 
-官方 `pollen-robotics/microduck_rl` README 当前声明：
+| 编号 | 来源 |
+|---|---|
+| C02 | [APX103/mjx_microduck](https://github.com/APX103/mjx_microduck) |
+| C03 | [AlexandreEDMOND/microduck-rl-lab](https://github.com/AlexandreEDMOND/microduck-rl-lab) |
+| C04 | [AmanPriyanshu/toodoom-the-mlx-metal-microduck](https://github.com/AmanPriyanshu/toodoom-the-mlx-metal-microduck) |
+| C05 | [Arvmor/microduck-simulator](https://github.com/Arvmor/microduck-simulator) |
+| C06 | [DollhouseRobotics/microduck-miniverse](https://github.com/DollhouseRobotics/microduck-miniverse) |
+| C07 | [IronSpiderMan/MicroDuckModels](https://github.com/IronSpiderMan/MicroDuckModels) |
+| C08 | [Liyucheng1997/318_lab-microduck-simulator](https://github.com/Liyucheng1997/318_lab-microduck-simulator) |
+| C09 | [Lulzx/microduck-backflip](https://github.com/Lulzx/microduck-backflip) |
+| C10 | [Macmachi/microduck-rl-genesis](https://github.com/Macmachi/microduck-rl-genesis) |
+| C11 | [SAMBAS123/microduck-sandbox](https://github.com/SAMBAS123/microduck-sandbox) |
+| C12 | [ThousandsOfTies/GarTalkableDuck](https://github.com/ThousandsOfTies/GarTalkableDuck) |
+| C13 | [TommyZihao/microduck_runtime](https://github.com/TommyZihao/microduck_runtime) |
+| C14 | [XWT985/microduck_robot](https://github.com/XWT985/microduck_robot) |
+| C15 | [Xuexue-Jiang/microduck-rl](https://github.com/Xuexue-Jiang/microduck-rl) |
+| C16 | [agentculture/microduck-cli](https://github.com/agentculture/microduck-cli) |
+| C17 | [aj-dev-smith/microduck-mcp](https://github.com/aj-dev-smith/microduck-mcp) |
+| C18 | [apirrone/microduck_app](https://github.com/apirrone/microduck_app) |
+| C19 | [apirrone/microduck_kinematics_rs](https://github.com/apirrone/microduck_kinematics_rs) |
+| C20 | [apirrone/microduck_maploc_rs](https://github.com/apirrone/microduck_maploc_rs) |
+| C21 | [apirrone/microduck_pet_detect](https://github.com/apirrone/microduck_pet_detect) |
+| C22 | [apirrone/microduck_sounds](https://github.com/apirrone/microduck_sounds) |
+| C23 | [bentedesco/microduck-parkour](https://github.com/bentedesco/microduck-parkour) |
+| C24 | [bihaokun/microduck-step-up-policy](https://github.com/bihaokun/microduck-step-up-policy) |
+| C25 | [boris721/microduck-3d](https://github.com/boris721/microduck-3d) |
+| C26 | [craigm26/duckkit](https://github.com/craigm26/duckkit) |
+| C27 | [joeynyc/awesome-microduck](https://github.com/joeynyc/awesome-microduck) |
+| C28 | [joeynyc/microduck-mcp](https://github.com/joeynyc/microduck-mcp) |
+| C29 | [jonathanhawkins/microduck-lab](https://github.com/jonathanhawkins/microduck-lab) |
+| C30 | [jvpflum/microduck-lab](https://github.com/jvpflum/microduck-lab) |
+| C31 | [jvpflum/microduck-simulator](https://github.com/jvpflum/microduck-simulator) |
+| C32 | [kabilankb/isaaclab-microduck](https://github.com/kabilankb/isaaclab-microduck) |
+| C33 | [kgediya/specs-microduck](https://github.com/kgediya/specs-microduck) |
+| C34 | [lgtkgtv/microduck_sim](https://github.com/lgtkgtv/microduck_sim) |
+| C35 | [littlejohntj/microduck-sim](https://github.com/littlejohntj/microduck-sim) |
+| C36 | [nickoenig37/mjlab_microduck_waddle](https://github.com/nickoenig37/mjlab_microduck_waddle) |
+| C37 | [ob1-s/awesome-microduck](https://github.com/ob1-s/awesome-microduck) |
+| C38 | [ob1-s/uduck-registry](https://github.com/ob1-s/uduck-registry) |
+| C39 | [pezzonovante7/microduck-sidekick-dance](https://github.com/pezzonovante7/microduck-sidekick-dance) |
+| C40 | [poboll/microduck-replica](https://github.com/poboll/microduck-replica) |
+| C41 | [rokbenko/quackd](https://github.com/rokbenko/quackd) |
+| C42 | [selinayfilizp/microduck-courier](https://github.com/selinayfilizp/microduck-courier) |
+| C43 | [x10zyn/microduck-sim-playground](https://github.com/x10zyn/microduck-sim-playground) |
 
-- 软件：**Apache License 2.0**；
-- 3D model files：**Creative Commons BY-SA-NC**。
+## 复用规则
 
-https://github.com/pollen-robotics/microduck_rl
+OpenMicroDuck 尚未选择仓库统一许可证。第三方内容继续适用各自许可；公开可读不代表可以任意复制。复制或分发前保留文件要求的版权、LICENSE 和 NOTICE。来源页集中署名不能替代必须随文件分发的声明。
 
-不同资产可能存在文件级、版本级或上游来源差异，因此复制 mesh、转换模型、截图或衍生作品前应重新检查最新许可。
-
-如果具体资产适用 **NC（NonCommercial）** 条款，商业使用限制尤其需要注意。
-
-## Microduck 不是以开源硬件形式发布
-
-官方 Press Kit 明确说明：“open source”针对**软件栈**，并要求不要把机械与电子设计文件描述成开源硬件。
-
-https://pollen-robotics.com/microduck/press-kit/
-
-因此 OpenMicroDuck 明确区分：
-
-- 对公开事实的文档和分析；
-- 根据公开信息独立推导的测量/重建；
-- 按软件许可证公开的 upstream 软件；
-- 受各自资产许可证约束的 3D 模型与衍生作品；
-- 未公开的专有制造文件——不属于本仓库内容。
-
-## 社区衍生 CAD / 图片
-
-第三方对公开资产做转换时，衍生结果可能继续受源资产条款约束。
-
-例如 `fanhao375/microduck-replica` 声明其 scripts 为 Apache-2.0，而由上游 Microduck 3D 模型产生的 assembly/CAD 衍生内容为 CC BY-SA-NC 4.0：
-
-https://github.com/fanhao375/microduck-replica
-
-OpenMicroDuck 当前选择**链接并总结**这些研究结果，而不是把其 CAD/图片直接复制进本仓库。
-
-## Attribution
-
-使用 upstream 代码或资产时：
-
-1. 保留许可证要求的版权与 NOTICE；
-2. 标注 upstream 项目和来源路径；
-3. 不删除许可证要求的 attribution；
-4. 不把社区转换文件包装成 Pollen Robotics 官方文件；
-5. 能自行绘制说明图/表格时优先自行创作。
-
-## 仓库统一许可证状态
-
-OpenMicroDuck **目前尚未选择 repository-wide license**。项目正在先把原创文档/代码与不同许可的第三方引用清楚分离，因此暂不草率套用统一许可证。
-
-仓库公开并不等于 OpenMicroDuck 原创内容可以不受限制地任意复用。
-
-无论未来 OpenMicroDuck 使用什么许可证，第三方内容仍然适用其原始版权和许可条款。
-
-## 商标与非官方说明
-
-公开页面应保留清晰的非隶属声明，不使用官方 Microduck Logo/视觉体系把本仓库包装得像官方项目。
-
-“Microduck reverse-engineering research”这类描述性使用，与声称自己是官方 Microduck 项目是不同的。
-
-## 私有与保密资料
-
-保密、泄露、非法获得或与本公开项目无关的私有工程资料不属于 OpenMicroDuck 范围，禁止提交。
-
-另见 [研究规范](../research-guidelines.md) 和根目录 [DISCLAIMER.md](../../../DISCLAIMER.md)。
+完整量产机械设计、整机 BOM 与未公开固件不因软件开源而获得许可。HAT 工程公开也不意味着整机全部开源。技术页使用证据类型和本页编号追溯社区资料；可执行命令、官方 API 与工具使用入口保留必要地址。

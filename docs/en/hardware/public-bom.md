@@ -4,7 +4,7 @@
 
 > Status: public-source reconstruction, last checked 2026-08-31.
 
-Microduck does **not** currently have an official public hardware BOM. Pollen Robotics explicitly states that the open-source commitment covers the software stack and that the mechanical/electronic design files are not published as open-source hardware.
+A complete official production-robot BOM is not established here. The RPI Robot HAT does have a public hardware project and board-level BOM (H01); this does not make the entire robot open hardware.
 
 This page therefore distinguishes between **official product specifications**, **official-source development hardware**, and **community-derived reconstruction**.
 
@@ -26,7 +26,7 @@ This page therefore distinguishes between **official product specifications**, *
 | Joint actuators | **ROBOTIS Dynamixel XL330** | **15** | Official source + product spec | Exact XL330 sub-variant (for example M077 vs M288) is not explicitly fixed in official Microduck source; do not promote a community guess to official BOM. |
 | Control IMU | **STMicroelectronics LSM6DSV16X** | 1 | Official source | Located on the custom **`imu_to_dxl` v2** board; Dynamixel device ID 200. |
 | IMU bridge board | **`imu_to_dxl` v2** | 1 | Official source | Custom board; complete schematic/BOM not public. |
-| Robot HAT | **Pollen Robotics RPI Robot HAT** | 1 | Official source | Development/reference custom board; full schematic/BOM not public. |
+| Robot HAT | **Pollen Robotics RPI Robot HAT** | 1 | Official source | Public KiCad project and production BOM (H01); not a complete production robot BOM. |
 | HAT audio codec | **Texas Instruments TLV320AIC3104** | 1 | Official source | I2C address **0x18**; I2S audio path; 12 MHz codec MCLK in current development overlay. |
 | HAT secondary IMU | **Bosch BMI088** | 1 | Official source | I2C addresses **0x19 / 0x68** in the development HAT description; explicitly marked dormant/unused in current source comments. |
 | Front camera | **Sony IMX219 / Raspberry Pi Camera v2 path** | 1 | Official source | Current Radxa media bring-up path. Product camera resolution/FOV remain provisional. |
@@ -87,7 +87,7 @@ The following are **not** yet public as a complete production BOM:
 
 - exact XL330 sub-variant;
 - MCU/transceiver and passive-component BOM for `imu_to_dxl` v2;
-- complete Robot HAT schematic and PCB BOM;
+- correspondence between the public HAT revision and production robot hardware;
 - exact production ToF model when both VL53L5CX and VL53L8CX are supported;
 - exact final camera module/lens/FOV;
 - exact head/body second-IMU mapping in the production robot;
@@ -135,7 +135,9 @@ The press kit states that camera resolution/FOV and LiDAR range are still being 
 
 ## Community references
 
-- https://github.com/fanhao375/microduck-replica
-- https://github.com/boris721/microduck-3d
+- [Community research C01](../../zh-CN/legal/provenance-and-licenses.md)
+- [Community research C25](../../zh-CN/legal/provenance-and-licenses.md)
 
 See [../ecosystem/reverse-engineering-projects.md](../ecosystem/reverse-engineering-projects.md) for the reviewed community-project index.
+
+[Replica implementation and current electronics boundaries](replica-integration-guide.md)

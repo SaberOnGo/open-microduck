@@ -54,27 +54,14 @@ The body server finds actuators by joint name rather than relying on raw MuJoCo 
 
 **Evidence level:** official public repository, merged into `develop`.
 
-### Public upstream branch, not `microduck/main`
 
-The matching daemon-side work currently lives on the official public branch:
+### Current mainline: real control stack simulation
 
-```text
-pollen-robotics/microduck: sim-remote-io
-```
+As of September 18, `robotd --sim HOST:PORT` is on official `main`. `scripts/duck-sim` connects the real control loop, policies and IPC to MuJoCo bodies, with multi-duck containers and simulated sensors.
 
-That branch adds:
+This checks control software, not physical buses, BLE radios or device drivers. OpenMicroDuck checked source and documentation but has not executed these new paths.
 
-```bash
-robotd --sim HOST:PORT
-```
-
-and a `RemoteIo` implementation behind the same `RobotIo` boundary used by the control stack.
-
-The upstream design document states that everything above `RobotIo` is intended to remain the real code path: the 50 Hz loop, ONNX policies, safety, fall detection, odometry, kinematics, IPC calls, `robotctl`, and related runtime behavior.
-
-**Evidence level:** official public upstream experimental branch; **not merged into `main` as of 2026-09-03**.
-
-This distinction matters. The concept is publicly implemented and usable for research, but the daemon-side interface should not yet be treated as a stable released feature.
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## 3. Can the MuJoCo body be changed?
 
@@ -273,7 +260,7 @@ As of the 2026-09-03 snapshot:
 - `microduck_rl/develop` includes the `duck-body` server and accepts `--scene`;
 - the body is addressed by Microduck joint names;
 - the current actuator baseline is still XL330/BAM-oriented;
-- the daemon-side `robotd --sim` path is public on `sim-remote-io`, not yet on `microduck/main`;
+- daemon-side `robotd --sim` is now on official `main` (checked September 18);
 - the latest model re-export renamed the older curated `allcollisions` role to `groundcontact` and introduced a new true `robot_allcollisions.xml` model where every part can carry collision geometry;
 - the upstream ToF simulator recently fixed a left/right column convention error, demonstrating why sensor frames and coordinate conventions are part of simulation fidelity too.
 
@@ -282,7 +269,7 @@ As of the 2026-09-03 snapshot:
 - https://github.com/pollen-robotics/microduck_rl
   - `src/mjlab_microduck/sim/body_server.py`
   - `src/mjlab_microduck/robot/microduck/`
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md
   - `robotd/src/main.rs`
   - `docs/design/simulation.md`
 - https://github.com/Rhoban/bam

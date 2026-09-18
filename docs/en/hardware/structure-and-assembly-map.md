@@ -218,7 +218,7 @@ A reproducible assembly reconstruction can therefore follow this process:
 
 This is much stronger than manually aligning meshes by eye.
 
-The public `microduck-replica` project follows this kind of source-driven reconstruction and publishes tools/results derived from the upstream model.
+The public community reconstruction (C01) project follows this kind of source-driven reconstruction and publishes tools/results derived from the upstream model.
 
 ## 9. Fasteners: what is known
 
@@ -334,7 +334,7 @@ OpenMicroDuck should keep those fields blank/unresolved instead of filling them 
 
 - `pollen-robotics/microduck_rl`, `robot_allcollisions.xml` and `assets/`
 - Pollen Robotics product/press material
-- https://github.com/fanhao375/microduck-replica — public community reconstruction
+- [Community research C01](../../zh-CN/legal/provenance-and-licenses.md) — public community reconstruction
 
 ## Related pages
 

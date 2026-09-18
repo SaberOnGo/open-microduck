@@ -1,6 +1,6 @@
 # 硬件研究输出
 
-[English](README.md) | **简体中文**
+[English](README.en.md) | **简体中文**
 
 本目录用于存放 **OpenMicroDuck 自行产生并公开的研究输出**，例如独立绘制的示意图、公开测量数据、脚本和可复现分析。
 

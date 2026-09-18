@@ -1,6 +1,6 @@
 # 免责声明
 
-[English](DISCLAIMER.md) | [简体中文](DISCLAIMER.zh-CN.md)
+[English](DISCLAIMER.en.md) | [简体中文](DISCLAIMER.zh-CN.md)
 
 OpenMicroDuck 是独立、非官方的社区研究项目。
 

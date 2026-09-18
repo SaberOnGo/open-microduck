@@ -4,7 +4,7 @@
 
 > 状态：基于公开来源整理，最近检查时间 2026-08-31。
 
-Microduck 目前**没有官方公开的完整硬件 BOM**。Pollen Robotics 已明确说明：“开源”针对软件栈，机械与电子设计文件并未作为开源硬件发布。
+Microduck 目前**没有官方公开的完整硬件 BOM**。Pollen Robotics 已明确说明：“开源”针对软件栈，完整量产设计资料尚未齐备；RPI Robot HAT 已公开工程，详见 H01。
 
 因此本文严格区分：**官方产品规格**、**官方源码中的开发硬件**、**社区重建**和**尚未确认的量产料号**。
 
@@ -26,7 +26,7 @@ Microduck 目前**没有官方公开的完整硬件 BOM**。Pollen Robotics 已�
 | 关节执行器 | **ROBOTIS Dynamixel XL330** | **15** | 官方源码 + 官方产品规格 | 官方 Microduck 源码没有明确固定 XL330 的具体子型号（如 M077/M288），不能把社区猜测直接写成官方 BOM。 |
 | 主控制 IMU | **STMicroelectronics LSM6DSV16X** | 1 | 官方源码 | 位于定制 **`imu_to_dxl` v2** 板；Dynamixel 设备 ID 为 200。 |
 | IMU bridge 板 | **`imu_to_dxl` v2** | 1 | 官方源码 | 定制板；完整原理图/BOM 未公开。 |
-| Robot HAT | **Pollen Robotics RPI Robot HAT** | 1 | 官方源码 | 当前开发/参考定制板；完整原理图/BOM 未公开。 |
+| Robot HAT | **Pollen Robotics RPI Robot HAT** | 1 | 官方源码 | 官方已公开 KiCad 工程与生产 BOM；对应 H01，不能直接视为整机量产 BOM。 |
 | HAT 音频 Codec | **Texas Instruments TLV320AIC3104** | 1 | 官方源码 | I2C 地址 **0x18**；I2S 音频；当前 overlay 中 codec MCLK 为 12 MHz。 |
 | HAT 第二颗 IMU | **Bosch BMI088** | 1 | 官方源码 | 开发 HAT 中地址 **0x19 / 0x68**；官方源码注释明确写为 dormant / unused。 |
 | 前置摄像头 | **Sony IMX219 / Raspberry Pi Camera v2 路径** | 1 | 官方源码 | 当前 Radxa 媒体 bring-up 路径；量产分辨率/FOV 仍属 provisional。 |
@@ -87,7 +87,7 @@ imu_to_dxl      200
 
 - XL330 的具体子型号；
 - `imu_to_dxl` v2 的 MCU、半双工收发器和完整被动器件 BOM；
-- Robot HAT 完整原理图和 PCB BOM；
+- Robot HAT 与实际整机量产板版本的一致性；
 - VL53L5CX / VL53L8CX 中最终量产到底采用哪一款；
 - 最终摄像头模组、镜头和 FOV；
 - 两颗量产 IMU 与 body/head 的最终芯片映射；
@@ -135,7 +135,9 @@ Press Kit 明确表示摄像头分辨率/FOV、LiDAR range 仍在最终确定。
 
 ## 社区参考
 
-- https://github.com/fanhao375/microduck-replica
-- https://github.com/boris721/microduck-3d
+- [社区研究 C01](../legal/provenance-and-licenses.md)
+- [社区研究 C25](../legal/provenance-and-licenses.md)
 
 更多已审查项目见：[社区逆向项目索引](../ecosystem/reverse-engineering-projects.md)。
+
+[复刻实施指南与最新电控边界](replica-integration-guide.md)

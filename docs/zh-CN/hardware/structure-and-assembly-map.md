@@ -224,7 +224,7 @@ MJCF 最有价值的地方之一是：每个 Body 都有相对 Parent 的 Transf
 
 这比人工拖动 STL “看起来差不多对齐”可靠很多。
 
-公开 `microduck-replica` 项目就是这类 Source-driven Reconstruction 的重要社区参考。
+公开 社区重建研究（C01） 项目就是这类 Source-driven Reconstruction 的重要社区参考。
 
 ## 9. 螺丝现在知道到什么程度？
 
@@ -350,7 +350,7 @@ Collision Mesh 通常为了 Simulation 简化，不能等同于 Manufacturing Su
 
 - `pollen-robotics/microduck_rl` 的 `robot_allcollisions.xml` 与 `assets/`
 - Pollen Robotics Product / Press Material
-- https://github.com/fanhao375/microduck-replica — 公开社区重建项目
+- [社区研究 C01](../legal/provenance-and-licenses.md) — 公开社区重建项目
 
 ## 相关页面
 

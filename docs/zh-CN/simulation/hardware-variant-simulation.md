@@ -54,27 +54,14 @@ uv run duck-body --scene path/to/scene.xml
 
 **证据等级：官方公开仓库，已合并到 `develop`。**
 
-### 官方公开分支，但还没有进入 `microduck/main`
 
-对应的 daemon 侧目前位于官方公开分支：
+### 当前主线：真实控制栈仿真
 
-```text
-pollen-robotics/microduck: sim-remote-io
-```
+截至 2026-09-18，`robotd --sim HOST:PORT` 已在官方 `main`。`scripts/duck-sim` 将真实控制循环、策略和 IPC 接到 MuJoCo 机体，并提供多机容器与模拟传感器入口。
 
-这个分支加入：
+仿真可以检查控制软件，不能验证物理总线、BLE 射频及硬件驱动。本项目已核对源码，尚未实际运行本轮新功能。
 
-```bash
-robotd --sim HOST:PORT
-```
-
-并在和真机相同的 `RobotIo` 边界下面加入 `RemoteIo`。
-
-上游公开设计文档明确写明：`RobotIo` 以上继续走真实软件路径，包括 50 Hz 控制循环、ONNX Policy、Safety、跌倒检测、里程计、运动学、IPC、`robotctl` 等。
-
-**证据等级：官方公开上游实验分支；截至 2026-09-03，尚未合并进 `main`。**
-
-所以目前正确的说法是：这套思路已经有公开实现，可以用于研究，但 daemon 侧还不能当成稳定发布接口。
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## 3. MuJoCo 里的机器人可以换吗？
 
@@ -168,7 +155,7 @@ robotd --sim HOST:PORT
 
 ## 6. 这套方法可以验证什么？
 
-把 daemon 侧公开实验分支和 MuJoCo body 连起来后，可以用修改后的物理模型去跑 `RobotIo` 以上的真实软件路径。
+把 daemon 侧主线仿真入口和 MuJoCo body 连起来后，可以用修改后的物理模型去跑 `RobotIo` 以上的真实软件路径。
 
 适合回答的问题包括：
 
@@ -269,7 +256,7 @@ MuJoCo 里跑成功，只能写成**仿真结果**，不能直接写成“已证
 - `microduck_rl/develop` 已经包含 `duck-body`，并支持 `--scene`；
 - body server 按 Microduck 关节名寻找 actuator；
 - 当前 actuator baseline 仍然是 XL330 / BAM 方向；
-- daemon 侧 `robotd --sim` 目前公开在 `sim-remote-io` 分支，还没有进入 `microduck/main`；
+- daemon 侧 `robotd --sim` 已进入官方 `main`（2026-09-18 核查）；
 - 最新模型重导出把原先“只包含部分地面接触碰撞”的 `allcollisions` 角色改名为 `groundcontact`，并新增真正的 `robot_allcollisions.xml`，让所有部件都可以带 collision geometry；
 - 上游 ToF simulator 最近修复过一次左右列方向约定错误，这也说明 sensor frame / coordinate convention 同样属于仿真 fidelity 的一部分。
 
@@ -278,7 +265,7 @@ MuJoCo 里跑成功，只能写成**仿真结果**，不能直接写成“已证
 - https://github.com/pollen-robotics/microduck_rl
   - `src/mjlab_microduck/sim/body_server.py`
   - `src/mjlab_microduck/robot/microduck/`
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md
   - `robotd/src/main.rs`
   - `docs/design/simulation.md`
 - https://github.com/Rhoban/bam

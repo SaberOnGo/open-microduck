@@ -1,5 +1,7 @@
 # 可复现训练与 ONNX 导出
 
+> 2026-09-18 更新：功能与版本入口见[最新进展](../upstream/latest-progress.md)。下文旧教程快照仍按原版本理解；当前 RL 工程要求 Python 3.12（`>=3.12,<3.13`），不默认适用本机 Python 3.13。
+
 [English](../../en/simulation/reproducible-training-and-export.md) | **简体中文**
 
 > 主要来源：官方 `pollen-robotics/microduck_rl` 仓库。这份文档用于解释公开流程，不替代上游 README。

@@ -1,8 +1,6 @@
-# OpenMicroDuck Research Guidelines
+# 研究规范
 
-This compatibility entry remains at the original path so existing links do not break.
-
+- [中文研究规范](zh-CN/research-guidelines.md)
 - [English research guidelines](en/research-guidelines.md)
-- [简体中文研究规范](zh-CN/research-guidelines.md)
 
-The public-repository rule is simple: document public, attributable, reproducible Microduck research and clearly distinguish official facts from observation, inference, and assumptions. Confidential, leaked, private, unrelated proprietary, or otherwise non-public engineering information must not be added to this repository.
+仅使用公开、可追溯的资料；区分规格、推导和实测。

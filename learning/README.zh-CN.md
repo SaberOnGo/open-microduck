@@ -1,6 +1,6 @@
 # 强化学习研究输出
 
-[English](README.md) | **简体中文**
+[English](README.en.md) | **简体中文**
 
 本目录用于存放 OpenMicroDuck 自行产生并公开的强化学习实验、评估结果和可复现工具。
 

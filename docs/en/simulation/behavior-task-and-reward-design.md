@@ -36,7 +36,7 @@ robot falls                   end episode / failure
 
 The exact weights are experiments, not universal constants. A reward can also be wrong even when the code is correct: if the scoring rule misses something important, the policy may discover an ugly shortcut that still earns points.
 
-The public `microduck-lab` project documents this directly. Its one-leg behavior combines positive terms for one-foot balance, foot height, stance-foot contact and posture with penalties for body motion, drift, jerky actions, high joint speed and motor effort.
+The public community training research C29 project documents this directly. Its one-leg behavior combines positive terms for one-foot balance, foot height, stance-foot contact and posture with penalties for body motion, drift, jerky actions, high joint speed and motor effort.
 
 ## Adding a completely new action
 
@@ -49,7 +49,7 @@ A practical workflow is:
    Examples: body height, foot contacts, forward displacement, orientation, joint state, landing stability.
 
 3. **Check that the policy can observe enough information to learn it.**
-   A reward should not depend on hidden information that the policy cannot infer from its observations. `microduck-lab` explicitly warns against rewarding unobservable state.
+   A reward should not depend on hidden information that the policy cannot infer from its observations. community training research C29 explicitly warns against rewarding unobservable state.
 
 4. **Create the first reward recipe.**
    Reward the important outcomes and penalize obvious failure modes. Prefer several understandable terms over one vague “good action” score.
@@ -64,13 +64,13 @@ A practical workflow is:
    If the robot succeeds in the wrong way, adjust reward terms or measurable targets. If it never discovers the required motion, reward tuning alone may not help.
 
 8. **Add a curriculum for hard actions.**
-   Start closer to the goal, simplify initial conditions, or train easier stages first, then progressively return to the real task. `microduck-lab` uses staged curricula for difficult behaviors.
+   Start closer to the goal, simplify initial conditions, or train easier stages first, then progressively return to the real task. community training research C29 uses staged curricula for difficult behaviors.
 
 9. **Verify the deterministic exported policy.**
    Export the policy, evaluate it without training noise, and inspect the resulting motion.
 
 10. **Only then move to final sim-to-real training.**
-    `microduck-lab` describes itself as a fast prototyping environment. Final robot-ready policies should be retrained with the full upstream `microduck_rl` sim-to-real setup and domain randomization.
+    community training research C29 describes itself as a fast prototyping environment. Final robot-ready policies should be retrained with the full upstream `microduck_rl` sim-to-real setup and domain randomization.
 
 ## Where Codex or another coding agent can help
 
@@ -110,8 +110,8 @@ This ordering prevents many wasted training runs.
 
 ## Public sources
 
-- Jonathan Hawkins, `microduck-lab`: <https://github.com/jonathanhawkins/microduck-lab>
-- `microduck-lab` training playbook: <https://github.com/jonathanhawkins/microduck-lab/blob/main/microduck_local/AGENTS.md>
+- Community training research C29: [Community research C29](../../zh-CN/legal/provenance-and-licenses.md)
+- community training research C29 training playbook: [Community research C29](../../zh-CN/legal/provenance-and-licenses.md)
 - Pollen Robotics, `microduck_rl`: <https://github.com/pollen-robotics/microduck_rl>
 
-Source level: **public upstream repositories and public third-party implementation notes**. This page summarizes their openly documented training workflow; it does not claim that third-party `microduck-lab` behavior recipes are official Pollen Robotics recipes.
+Source level: **public upstream repositories and public third-party implementation notes**. This page summarizes their openly documented training workflow; it does not claim that third-party community training research C29 behavior recipes are official Pollen Robotics recipes.

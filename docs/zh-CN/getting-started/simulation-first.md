@@ -185,19 +185,14 @@ Trunk / 躯干
 
 真实 Runtime 还有第 15 个嘴/喙电机，但它不进入 14 维 Locomotion Action。
 
-## 可选的下一步：让真实控制栈去控制 MuJoCo Body
 
-当前 `microduck_rl/develop` 还已经包含 `duck-body`，可以通过 TCP 提供 MuJoCo body，并支持自定义 scene：
+## 当前主线：真实控制栈仿真
 
-```bash
-uv run duck-body --scene path/to/scene.xml
-```
+截至 2026-09-18，`robotd --sim HOST:PORT` 已在官方 `main`。`scripts/duck-sim` 将真实控制循环、策略和 IPC 接到 MuJoCo 机体，并提供多机容器与模拟传感器入口。
 
-对应的 `robotd --sim HOST:PORT` 目前位于官方公开 `pollen-robotics/microduck` 的 `sim-remote-io` 分支，**截至 2026-09-03 还没有进入 `main`**。
+仿真可以检查控制软件，不能验证物理总线、BLE 射频及硬件驱动。本项目已核对源码，尚未实际运行本轮新功能。
 
-因此它现在属于上游实验路径，不应描述成稳定发布功能。
-
-如果研究问题是“保持 Microduck 软件接口不变，但修改下面的物理模型参数”，继续看[硬件变体仿真](../simulation/hardware-variant-simulation.md)。
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## 第二个实验才是“训练”
 
@@ -306,4 +301,4 @@ uv run train Mjlab-Velocity-Flat-MicroDuck --env.scene.num-envs 4096
 - https://github.com/pollen-robotics/microduck_rl/blob/develop/AGENTS.md
 - https://github.com/pollen-robotics/microduck_rl/blob/develop/scripts/infer_policy.py
 - https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md

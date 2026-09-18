@@ -36,7 +36,7 @@ PPO 只是“怎么学”的算法；这些设计决定的是 **让 PPO 学什�
 
 具体权重不是固定答案，而是需要实验。即使代码完全正确，Reward 也可能设计错：如果评分规则漏掉了重要要求，Policy 很可能找到一种“分数很高、动作很难看”的钻空子方法。
 
-公开项目 `microduck-lab` 的单脚站就是类似做法：同时使用单脚支撑、抬脚高度、支撑脚接触、姿态等正奖励，并对身体乱晃、漂移、动作突变、关节高速和电机负担进行惩罚。
+公开项目 社区训练研究 C29 的单脚站就是类似做法：同时使用单脚支撑、抬脚高度、支撑脚接触、姿态等正奖励，并对身体乱晃、漂移、动作突变、关节高速和电机负担进行惩罚。
 
 ## 如果要实现一个以前完全没有的动作
 
@@ -49,7 +49,7 @@ PPO 只是“怎么学”的算法；这些设计决定的是 **让 PPO 学什�
    例如：身体高度、脚是否接地、向前移动了多少、身体朝向、关节状态、落地后是否稳定。
 
 3. **确认 Policy 能看到足够的信息。**
-   Reward 不应该依赖 Policy 完全看不到、也无法推断的隐藏状态。`microduck-lab` 的训练手册明确提醒：不要奖励 Policy 无法观察到的东西。
+   Reward 不应该依赖 Policy 完全看不到、也无法推断的隐藏状态。社区训练研究 C29 的训练手册明确提醒：不要奖励 Policy 无法观察到的东西。
 
 4. **写第一版 Reward。**
    对真正重要的结果加分，对明显错误的行为扣分。通常把目标拆成几个容易理解的评分项，比写一个模糊的“动作好不好”总分更可靠。
@@ -64,13 +64,13 @@ PPO 只是“怎么学”的算法；这些设计决定的是 **让 PPO 学什�
    如果它用错误方式拿到高分，就调整 Reward 或目标条件。如果它从来没有探索到关键动作，只改 Reward 权重往往也没用。
 
 8. **复杂动作增加 Curriculum。**
-   可以让机器人先从接近目标的位置开始，或者先训练更容易的阶段，再逐步恢复到完整任务。`microduck-lab` 对复杂动作使用了分阶段 Curriculum。
+   可以让机器人先从接近目标的位置开始，或者先训练更容易的阶段，再逐步恢复到完整任务。社区训练研究 C29 对复杂动作使用了分阶段 Curriculum。
 
 9. **验证导出的确定性 Policy。**
    导出模型后，在没有训练噪声的情况下重新评估，并直接看动作结果。
 
 10. **最后才进入正式 sim-to-real 训练。**
-    `microduck-lab` 自己把定位写得很清楚：它适合快速原型和 Reward / Curriculum 实验；最终要上真机的 Policy，仍应迁移到官方 `microduck_rl` 的完整 sim-to-real 和 Domain Randomization 流程重新训练。
+    社区训练研究 C29 自己把定位写得很清楚：它适合快速原型和 Reward / Curriculum 实验；最终要上真机的 Policy，仍应迁移到官方 `microduck_rl` 的完整 sim-to-real 和 Domain Randomization 流程重新训练。
 
 ## Codex 或其他 Coding Agent 可以做什么？
 
@@ -110,8 +110,8 @@ Agent 查看已有 Behavior 和 Observation
 
 ## 公开来源
 
-- Jonathan Hawkins，`microduck-lab`：<https://github.com/jonathanhawkins/microduck-lab>
-- `microduck-lab` Training Playbook：<https://github.com/jonathanhawkins/microduck-lab/blob/main/microduck_local/AGENTS.md>
+- 社区训练研究 C29：[社区研究 C29](../legal/provenance-and-licenses.md)
+- 社区训练研究 C29 Training Playbook：[社区研究 C29](../legal/provenance-and-licenses.md)
 - Pollen Robotics，`microduck_rl`：<https://github.com/pollen-robotics/microduck_rl>
 
-来源等级：**公开上游仓库 + 公开第三方实现说明**。本文总结公开可验证的训练流程；`microduck-lab` 中的具体 Behavior Recipe 属于第三方实现，不应表述为 Pollen Robotics 官方训练配方。
+来源等级：**公开上游仓库 + 公开第三方实现说明**。本文总结公开可验证的训练流程；社区训练研究 C29 中的具体 Behavior Recipe 属于第三方实现，不应表述为 Pollen Robotics 官方训练配方。

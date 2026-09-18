@@ -1,31 +1,31 @@
-# Disclaimer
+# 免责声明
 
-[English](DISCLAIMER.md) | [简体中文](DISCLAIMER.zh-CN.md)
+[English](DISCLAIMER.en.md) | [简体中文](DISCLAIMER.zh-CN.md)
 
-OpenMicroDuck is an independent, unofficial community research project.
+OpenMicroDuck 是独立、非官方的社区研究项目。
 
-It is **not affiliated with, endorsed by, sponsored by, or officially connected with Pollen Robotics or Hugging Face**. Microduck and related product names, logos, trademarks, and branding are the property of their respective owners.
+本项目与 **Pollen Robotics、Hugging Face 不存在隶属、授权、赞助或官方合作关系**。Microduck 以及相关产品名、Logo、商标和品牌资产归各自权利人所有。
 
-## Purpose
+## 项目目的
 
-This repository is intended for independent research, interoperability study, education, experimentation, simulation, public documentation, and reproducible community technical work.
+本仓库用于独立研究、互操作研究、教育、实验、仿真、公开资料整理和可复现的社区技术研究。
 
-## Reverse-engineering contributions
+## 逆向研究贡献
 
-Contributors should only submit material they are legally entitled to share. In particular, do not contribute:
+贡献者只能提交自己依法有权公开的资料。尤其不得提交：
 
-- confidential, leaked, private, or otherwise non-public information;
-- proprietary CAD, PCB, schematics, firmware, internal documentation, or manufacturing files obtained without authorization;
-- unrelated private engineering material;
-- third-party copyrighted material outside the scope of an applicable license or other lawful use;
-- credentials, secrets, device keys, personal data, or other information that should not be public.
+- 保密、泄露或私有信息；
+- 未经授权获得的专有 CAD、PCB、原理图、固件、内部文档或制造文件；
+- 超出适用许可证或合法使用范围的第三方版权内容；
+- credential、secret、device key、个人信息或不应公开的数据；
+- 与本公开研究项目无关的私有工程内容。
 
-Measurements, black-box observations, independently derived specifications, test results, compatibility notes, and independent implementations should clearly document sources and methodology whenever practical and distinguish official facts from community inference.
+公开测量、黑盒观察、独立推导规格、测试结果、兼容性说明和独立实现，应尽可能记录来源与方法，并明确区分官方事实和社区推导。
 
-## Third-party software and assets
+## 第三方软件与资产
 
-Third-party open-source software and assets remain subject to their own license terms. OpenMicroDuck does not grant trademark, copyright, or other rights to third-party material merely by referencing, analyzing, or interoperating with it.
+第三方开源软件和资产继续适用各自原始许可证。OpenMicroDuck 对某个第三方项目进行引用、分析或互操作，并不会额外授予其商标权、版权或其它权利。
 
-## No warranty
+## 无担保
 
-Research code, measurements, hardware notes, and experimental procedures may be incomplete or incorrect. Robotics hardware can cause property damage or injury if used improperly. Users are responsible for validating information and operating hardware safely.
+研究代码、测量、硬件说明和实验方法可能不完整或存在错误。机器人硬件使用不当可能造成财产损失或人身伤害。使用者应自行验证信息并安全操作硬件。

@@ -1,6 +1,6 @@
 # 控制与互操作研究输出
 
-[English](README.md) | **简体中文**
+[English](README.en.md) | **简体中文**
 
 本目录用于存放 OpenMicroDuck 自行产生并公开的控制、协议、互操作和可复现研究成果。
 

@@ -102,7 +102,7 @@ MJCF 文件包含明确的 hinge range。社区项目已经把这些值提取并
 
 ## 社区装配重建
 
-### `fanhao375/microduck-replica`
+### 社区研究 C01
 
 该项目利用官方 MJCF 变换与公开 STL 资产生成：
 
@@ -113,19 +113,19 @@ MJCF 文件包含明确的 hinge range。社区项目已经把这些值提取并
 - 孔特征扫描与紧固件推导；
 - 轴承和结构特征说明。
 
-仓库：https://github.com/fanhao375/microduck-replica
+仓库：[社区研究 C01](../legal/provenance-and-licenses.md)
 
 这些结果属于**第三方重建**，不是 Pollen Robotics 官方生产装配图。
 
-### `boris721/microduck-3d`
+### 社区研究 C25
 
 该项目整理公开 Microduck 网格、运动学树、合并模型，以及行走/滚轮两种模型。
 
-仓库：https://github.com/boris721/microduck-3d
+仓库：[社区研究 C25](../legal/provenance-and-licenses.md)
 
 ## 紧固件反推
 
-`microduck-replica` 对公开 STL 中的圆柱孔特征进行几何分析，结论是公开模型整体以 **M2 级紧固件体系**为主，并识别出与 M2 过孔、沉孔和攻丝底孔相符的孔径聚类，同时估算了采购数量。
+社区重建研究（C01） 对公开 STL 中的圆柱孔特征进行几何分析，结论是公开模型整体以 **M2 级紧固件体系**为主，并识别出与 M2 过孔、沉孔和攻丝底孔相符的孔径聚类，同时估算了采购数量。
 
 这对理解公开模型很有价值，但它**不是官方螺丝 BOM**。仿真网格简化、打印/加工公差、嵌件、隐藏结构以及量产 revision 都可能改变真实装配。
 
@@ -161,7 +161,7 @@ MJCF 文件包含明确的 hinge range。社区项目已经把这些值提取并
 
 ## 社区来源
 
-- https://github.com/fanhao375/microduck-replica
-- https://github.com/boris721/microduck-3d
+- [社区研究 C01](../legal/provenance-and-licenses.md)
+- [社区研究 C25](../legal/provenance-and-licenses.md)
 
 组件证据等级见[公开硬件清单](public-bom.md)，修改物理参数但保持软件接口不变的思路见[硬件变体仿真](../simulation/hardware-variant-simulation.md)。复制或再分发上游/衍生 3D 资产前，请阅读[来源与许可证](../legal/provenance-and-licenses.md)。

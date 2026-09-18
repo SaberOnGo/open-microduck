@@ -138,14 +138,14 @@ A manufacturer datasheet describes component capability; Microduck source is sti
 
 | Repository | Main use in OpenMicroDuck |
 |---|---|
-| https://github.com/fanhao375/microduck-replica | mechanical assembly reconstruction, transformed meshes, fastener/bearing inference, source-driven electronics analysis |
-| https://github.com/boris721/microduck-3d | public model/mesh catalog, kinematic/combined-model tooling |
-| https://github.com/IronSpiderMan/MicroDuckModels | browser MuJoCo/WASM + ONNX simulator |
-| https://github.com/kabilankb/isaaclab-microduck | Isaac Lab/Newton research port and parity work |
-| https://github.com/Macmachi/microduck-rl-genesis | Genesis/ROCm research port and numerical validation work |
-| https://github.com/APX103/mjx_microduck | MJX/JAX/Brax independent RL implementation |
-| https://github.com/craigm26/duckkit | Swift model/policy/protocol implementation |
-| https://github.com/kgediya/specs-microduck | AR gesture/teleoperation experiment |
+| [Community research C01](../zh-CN/legal/provenance-and-licenses.md) | mechanical assembly reconstruction, transformed meshes, fastener/bearing inference, source-driven electronics analysis |
+| [Community research C25](../zh-CN/legal/provenance-and-licenses.md) | public model/mesh catalog, kinematic/combined-model tooling |
+| [Community research C07](../zh-CN/legal/provenance-and-licenses.md) | browser MuJoCo/WASM + ONNX simulator |
+| [Community research C32](../zh-CN/legal/provenance-and-licenses.md) | Isaac Lab/Newton research port and parity work |
+| [Community research C10](../zh-CN/legal/provenance-and-licenses.md) | Genesis/ROCm research port and numerical validation work |
+| [Community research C02](../zh-CN/legal/provenance-and-licenses.md) | MJX/JAX/Brax independent RL implementation |
+| [Community research C26](../zh-CN/legal/provenance-and-licenses.md) | Swift model/policy/protocol implementation |
+| [Community research C33](../zh-CN/legal/provenance-and-licenses.md) | AR gesture/teleoperation experiment |
 
 See [ecosystem/reverse-engineering-projects.md](ecosystem/reverse-engineering-projects.md) for caveats.
 

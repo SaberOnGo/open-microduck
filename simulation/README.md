@@ -1,14 +1,14 @@
-# Simulation Research Outputs
+# 仿真研究输出
 
-**English** | [简体中文](README.zh-CN.md)
+[English](README.en.md) | **简体中文**
 
-This directory is reserved for OpenMicroDuck-owned public simulation experiments, validation data, and tooling.
+本目录用于存放 OpenMicroDuck 自行产生并公开的仿真实验、验证数据和工具。
 
-For maintained English documentation of the official Microduck simulation/RL stack, see:
+关于官方 Microduck 仿真 / RL 栈的持续维护中文文档，请参阅：
 
-- [Simulation and reinforcement learning](../docs/en/simulation/model-and-rl.md)
-- [Mechanical structure and kinematics](../docs/en/hardware/mechanical-structure.md)
+- [仿真与强化学习](../docs/zh-CN/simulation/model-and-rl.md)
+- [机械结构与运动学](../docs/zh-CN/hardware/mechanical-structure.md)
 
-Any model parameter added here should state whether it comes from an official source, public measurement, observation, community reconstruction, inference, or an explicit assumption.
+本目录新增的模型参数，应注明其来源类型：官方源码、公开实测、公开观察、社区重建、推导，或明确的仿真假设。
 
-Do not mix private or unrelated engineering data into public Microduck simulation datasets.
+不得把私有项目或与本公开项目无关的工程数据混入公开 Microduck 仿真数据集。

@@ -1,8 +1,4 @@
-# OpenMicroDuck Public Documentation Roadmap
+# 项目路线图
 
-Choose a language / 选择语言：
-
+- [中文路线图](zh-CN/roadmap.md)
 - [English roadmap](en/roadmap.md)
-- [简体中文路线图](zh-CN/roadmap.md)
-
-This file is kept as a stable entry point. The maintained roadmap content lives in the parallel language trees above.

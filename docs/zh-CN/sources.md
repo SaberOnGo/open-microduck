@@ -113,18 +113,9 @@ https://github.com/Rhoban/bam
 
 需要注意：原厂 Datasheet 说明器件“能做什么”；要证明 Microduck 实际怎样配置这个器件，仍然应该回到 Microduck 官方源码。
 
-## 已检查的社区来源
+## 社区资料
 
-- https://github.com/fanhao375/microduck-replica
-- https://github.com/boris721/microduck-3d
-- https://github.com/IronSpiderMan/MicroDuckModels
-- https://github.com/kabilankb/isaaclab-microduck
-- https://github.com/Macmachi/microduck-rl-genesis
-- https://github.com/APX103/mjx_microduck
-- https://github.com/craigm26/duckkit
-- https://github.com/kgediya/specs-microduck
-
-详细用途和 caveat 见 [逆向分析与社区项目索引](ecosystem/reverse-engineering-projects.md)。
+社区资料的作者、版本和许可统一见[来源与许可证](legal/provenance-and-licenses.md)。实施步骤见[复刻指南](hardware/replica-integration-guide.md)。
 
 ## OpenMicroDuck 证据标签
 

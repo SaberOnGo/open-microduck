@@ -124,21 +124,14 @@ The upstream sim-to-real recipe randomizes or varies parameters such as:
 
 The exact ranges belong to the active upstream configuration. They should be read from the relevant environment files rather than copied permanently into a summary that may become stale.
 
-## Software-in-the-loop body simulation
 
-The official public `microduck_rl/develop` branch now contains a `duck-body` process that serves a MuJoCo body over TCP. It accepts a custom scene path:
+## Current mainline: real control stack simulation
 
-```bash
-uv run duck-body --scene path/to/scene.xml
-```
+As of September 18, `robotd --sim HOST:PORT` is on official `main`. `scripts/duck-sim` connects the real control loop, policies and IPC to MuJoCo bodies, with multi-duck containers and simulated sensors.
 
-This is important because the MuJoCo body is no longer useful only as a training environment: it can also be placed behind the same hardware-I/O boundary used by the real control stack.
+This checks control software, not physical buses, BLE radios or device drivers. OpenMicroDuck checked source and documentation but has not executed these new paths.
 
-The matching daemon-side implementation currently lives on the official public `pollen-robotics/microduck` branch `sim-remote-io`, where `robotd --sim HOST:PORT` uses a remote `RobotIo` implementation.
-
-As of **2026-09-03**, that daemon-side work is **not merged into `microduck/main`**. It should therefore be described as an official public upstream experimental path, not a stable released feature.
-
-For a beginner-friendly explanation of what can be changed while preserving the Microduck software contract, see [Hardware Variant Simulation](hardware-variant-simulation.md).
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## Export to ONNX
 
@@ -180,7 +173,7 @@ See [../ecosystem/reverse-engineering-projects.md](../ecosystem/reverse-engineer
 
 - https://github.com/pollen-robotics/microduck_rl
 - https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md
 - https://github.com/Rhoban/bam
 
 ## Related OpenMicroDuck pages

@@ -1,130 +1,137 @@
 # OpenMicroDuck
 
-<p align="center"><strong>🌐 Language / 语言</strong></p>
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-1f6feb?style=for-the-badge" alt="English" height="44"></a>&nbsp;&nbsp;
-  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-d73a49?style=for-the-badge" alt="简体中文" height="44"></a>
-</p>
+**简体中文（默认）** | [English](README.en.md)
 
-**Independent, unofficial Microduck research, reverse-engineering, simulation, and documentation project.**
+**从浏览器里的第一步，到桌面上的双足机器人。**
 
-OpenMicroDuck turns public Microduck information into a practical reference: what the robot contains, how its software works, how the movement AI is trained and deployed, and which details are still unknown.
+Microduck 中文学习与复刻指南：在线体验、软件控制、强化学习、机械装配和电控调试。
 
-> OpenMicroDuck is not affiliated with or endorsed by Pollen Robotics or Hugging Face. It does not claim that Microduck is open-source hardware. Public evidence shows an open software stack, while complete production mechanical/electronic design files are not published as open-source hardware.
+在这里，你可以找到按步骤整理的入门路线、参数表和复刻检查清单，也能跟进官方软件的新能力。
 
-## Try it online in 30 seconds — no installation
+**[开始体验](docs/zh-CN/getting-started/choose-your-path.md) · [最新进展](docs/zh-CN/upstream/latest-progress.md) · [动手复刻](docs/zh-CN/hardware/replica-integration-guide.md) · [文档目录](docs/zh-CN/README.md)**
 
-Open the [official Pollen Robotics Microduck Sandbox](https://huggingface.co/spaces/pollen-robotics/microduck-simulator), move with the arrow keys or `WASD`, and press `Space` to reset.
+## 最新进展 · 2026-09-18
 
-This runs an already-trained official policy. It needs no Python, CUDA, or physical robot, and it is not retraining. New to those words? Start with the [Beginner Glossary](docs/en/getting-started/glossary.md).
+| 值得尝试 | 有什么变化 |
+|---|---|
+| 手机控制 | 官方已发布 daemon-v0.14.1，补齐手机起立与策略启动入口，修复手柄重连问题 |
+| 没有真机也能开发 | 真实控制软件接 MuJoCo 已进入官方主线，可继续探索多机仿真和模拟摄像头 |
+| 自己组装一只 | 新增舵机路线对比、HAT 电控边界、分阶段验收和训练前数据清单 |
 
-## Microduck in 20 seconds
+功能状态、环境要求和验证范围见[进展详情](docs/zh-CN/upstream/latest-progress.md)。
+
+## 30 秒在线体验：不用安装
+
+打开 [Pollen Robotics 官方 Microduck Sandbox](https://huggingface.co/spaces/pollen-robotics/microduck-simulator)，用方向键或 `WASD` 控制虚拟 Microduck，按 `Space` 重置。
+
+这是运行官方已经训练好的 Policy：不需要 Python、CUDA 或实体硬件，也不等于重新训练模型。完全不懂这些词也没关系，先看[小白术语表](docs/zh-CN/getting-started/glossary.md)。
+
+## 20 秒看懂 Microduck
 
 ```text
-Camera ──► vision AI ──────────────┐
-ToF ────► obstacle geometry ───────┼──► behavior decision
-Other sensors ─────────────────────┘      “walk / look / kick”
-                                              │
-                                              ▼
-                                      movement RL policy
-                                      61 inputs → 14 actions
-                                              │
-                                              ▼
-                                     safety + motor control
-                                              │
-                                              ▼
-                                           15 motors
+Camera ──► 视觉 AI ──────────────┐
+ToF ────► 障碍物几何算法 ────────┼──► 高层行为判断
+其它传感器 ───────────────────────┘      “走 / 看 / 踢”
+                                           │
+                                           ▼
+                                        运动 RL
+                                  61 个输入 → 14 个动作
+                                           │
+                                           ▼
+                                     安全 + 电机控制
+                                           │
+                                           ▼
+                                        15 个电机
 ```
 
-The standard walking policy does **not** directly consume camera images or the raw 8×8 ToF frame. Camera perception, ToF processing, high-level behavior, movement AI, and motor control are separate layers.
+标准 Walking Policy **不会直接读取 Camera 图像或原始 8×8 ToF 深度图**。视觉、ToF、高层行为、运动 AI 和电机控制是分开的几层。
 
-## Start by choosing your path
+## 第一次看，先选自己的路线
 
-| Goal | Difficulty | Start here |
+| 你想做什么 | 难度 | 先看这一页 |
 |---|---:|---|
-| See it move online | 0 | [Official Sandbox](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) |
-| Understand robotics and RL | 1 | [Beginner Glossary](docs/en/getting-started/glossary.md) |
-| Run an existing policy locally | 2 | [Simulation First](docs/en/getting-started/simulation-first.md) |
-| Study a Microduck-compatible hardware variant in simulation | 3 | [Hardware Variant Simulation](docs/en/simulation/hardware-variant-simulation.md) |
-| Train or modify a behavior | 3 | [Training and ONNX Export](docs/en/simulation/reproducible-training-and-export.md) |
-| Use an official production robot | 2 | [Official Robot Owner Guide](docs/en/getting-started/official-robot-owner.md) |
-| Build a public research replica | 5 | [Public Reproduction Roadmap](docs/en/getting-started/public-reproduction-roadmap.md) |
+| 在线看看它怎么动 | 0 | [官方在线 Sandbox](https://huggingface.co/spaces/pollen-robotics/microduck-simulator) |
+| 看懂机器人和强化学习 | 1 | [小白术语表](docs/zh-CN/getting-started/glossary.md) |
+| 在本地运行现成 Policy | 2 | [第一步先做仿真](docs/zh-CN/getting-started/simulation-first.md) |
+| 在仿真中研究 Microduck 兼容硬件变体 | 3 | [硬件变体仿真](docs/zh-CN/simulation/hardware-variant-simulation.md) |
+| 训练或修改一个动作 | 3 | [训练与 ONNX 导出](docs/zh-CN/simulation/reproducible-training-and-export.md) |
+| 使用购买的官方真机 | 2 | [官方真机用户入口](docs/zh-CN/getting-started/official-robot-owner.md) |
+| 制作公开研究样机 | 5 | [公开复现路线图](docs/zh-CN/getting-started/public-reproduction-roadmap.md) |
 
-Not sure about computer, GPU, account, or cost requirements? Read [Choose Your Path](docs/en/getting-started/choose-your-path.md). If something failed, use [Beginner Troubleshooting](docs/en/getting-started/troubleshooting.md).
+不确定电脑、GPU、账号或费用要求时，先看[路线与电脑要求](docs/zh-CN/getting-started/choose-your-path.md)；遇到错误看[新手排错](docs/zh-CN/getting-started/troubleshooting.md)。
 
-## Four numbers to remember
+## 先记住 4 个数字
 
-| Number | Meaning |
+| 数字 | 含义 |
 |---:|---|
-| **15** | physical motor IDs in the current runtime |
-| **14** | joints controlled by the locomotion policy |
-| **61** | standard movement-policy input width |
-| **50 Hz** | movement-control frequency |
+| **15** | 当前 Runtime 中的物理电机 ID 数量 |
+| **14** | 运动 Policy 控制的关节数量 |
+| **61** | 标准运动 Policy 输入宽度 |
+| **50 Hz** | 运动控制频率 |
 
-## Documentation
+## 文档入口
 
-### Hardware
+### 硬件
 
-- [Hardware Parameter Reference](docs/en/hardware/parameter-reference.md)
-- [Structure and Assembly Map](docs/en/hardware/structure-and-assembly-map.md)
-- [Public Hardware / BOM Status](docs/en/hardware/public-bom.md)
-- [Electronics, Buses, Sensors, and Power](docs/en/hardware/electronics-and-buses.md)
-- [Community BOM Reconstruction](docs/en/hardware/community-bom-reconstruction.md)
+- [复刻实施指南：选型、装配、电控与验收](docs/zh-CN/hardware/replica-integration-guide.md)
 
-### Software
+- [硬件参数总表](docs/zh-CN/hardware/parameter-reference.md)
+- [结构与装配地图](docs/zh-CN/hardware/structure-and-assembly-map.md)
+- [公开硬件清单与 BOM 状态](docs/zh-CN/hardware/public-bom.md)
+- [电控、总线、传感器与电源](docs/zh-CN/hardware/electronics-and-buses.md)
+- [社区 BOM 重建](docs/zh-CN/hardware/community-bom-reconstruction.md)
 
-- [How the Microduck Software Fits Together](docs/en/software/runtime-architecture.md)
-- [Control Loop: How the Robot Moves](docs/en/software/control-loop-and-sensor-dataflow.md)
-- [Autonomous Brain and High-Level Behavior](docs/en/software/autonomous-brain.md)
-- [Kinematics and Odometry](docs/en/software/kinematics-and-odometry.md)
-- [`robotd` Hardware Protocol](docs/en/software/robotd-hardware-protocol.md)
-- [Hardware Bring-up and Calibration](docs/en/getting-started/hardware-bringup-and-calibration.md)
+### 软件
 
-### Simulation and learning
+- [Microduck 软件架构：一眼看懂](docs/zh-CN/software/runtime-architecture.md)
+- [控制循环：Microduck 到底怎么动起来](docs/zh-CN/software/control-loop-and-sensor-dataflow.md)
+- [Autonomous Brain：高层行为怎么决定](docs/zh-CN/software/autonomous-brain.md)
+- [运动学与里程计](docs/zh-CN/software/kinematics-and-odometry.md)
+- [`robotd` 硬件协议](docs/zh-CN/software/robotd-hardware-protocol.md)
+- [硬件 Bring-up 与标定](docs/zh-CN/getting-started/hardware-bringup-and-calibration.md)
 
-- [Path, Computer, GPU, and Cost Requirements](docs/en/getting-started/choose-your-path.md)
-- [Beginner Glossary](docs/en/getting-started/glossary.md)
-- [Beginner Troubleshooting](docs/en/getting-started/troubleshooting.md)
-- [Simulation and Reinforcement Learning](docs/en/simulation/model-and-rl.md)
-- [Hardware Variant Simulation](docs/en/simulation/hardware-variant-simulation.md)
-- [Policy Catalog and Switching](docs/en/simulation/policy-catalog-and-switching.md)
-- [Reproducible Training and ONNX Export](docs/en/simulation/reproducible-training-and-export.md)
-- [Sim-to-Real Parameter Reference](docs/en/simulation/sim-to-real-parameter-reference.md)
+### 仿真与训练
 
-### Tools
+- [路线、电脑、GPU 与费用要求](docs/zh-CN/getting-started/choose-your-path.md)
+- [小白术语表](docs/zh-CN/getting-started/glossary.md)
+- [新手排错](docs/zh-CN/getting-started/troubleshooting.md)
+- [仿真与强化学习](docs/zh-CN/simulation/model-and-rl.md)
+- [硬件变体仿真](docs/zh-CN/simulation/hardware-variant-simulation.md)
+- [技能、Policy 与运行时切换](docs/zh-CN/simulation/policy-catalog-and-switching.md)
+- [可复现训练与 ONNX 导出](docs/zh-CN/simulation/reproducible-training-and-export.md)
+- [Sim-to-real 参数总表](docs/zh-CN/simulation/sim-to-real-parameter-reference.md)
 
-- [Upstream Parameter Diff Tool](tools/upstream-diff/README.md)
+### 工具
 
-### Sources and research status
+- [上游参数 Diff 工具](tools/upstream-diff/README.md)
 
-- [Official Specification Baseline](docs/en/product/official-specifications.md)
-- [Open Questions and Source Conflicts](docs/en/research/open-questions-and-conflicts.md)
-- [Upstream Version Matrix](docs/en/upstream/version-matrix.md)
-- [Sources and Evidence Map](docs/en/sources.md)
-- [Full Documentation Index](docs/en/README.md)
+### 来源与研究状态
 
-## Evidence labels
+- [官方规格基线](docs/zh-CN/product/official-specifications.md)
+- [待确认问题与来源冲突](docs/zh-CN/research/open-questions-and-conflicts.md)
+- [上游版本基线](docs/zh-CN/upstream/version-matrix.md)
+- [资料来源与证据地图](docs/zh-CN/sources.md)
+- [完整中文文档索引](docs/zh-CN/README.md)
 
-OpenMicroDuck separates:
+## 证据标签
 
-- **Official product spec** — public product-level statements;
-- **Official source** — directly visible in official code/docs;
-- **Official simulation model** — values from released simulation assets;
-- **Community reconstruction** — public third-party derivation;
-- **Measured** — reproducible physical measurement;
-- **Unresolved** — not enough public evidence yet.
+OpenMicroDuck 会区分：
 
-Unknown values stay unknown instead of being guessed.
+- **官方产品规格**：公开的产品级事实；
+- **官方源码**：官方代码或文档中可直接验证；
+- **官方仿真模型**：来自公开 Simulation Asset；
+- **社区重建**：第三方根据公开资料推导；
+- **Measured / 实测**：可复现的真实硬件测量；
+- **Unresolved / 待确认**：公开证据不足。
 
-## Public-only rule
+没有证据的地方继续写“未知”，不靠猜测补齐。
 
-Do not submit confidential, leaked, private, or otherwise non-public engineering information. Third-party assets must have compatible rights and attribution.
+## 仅公开资料原则
 
-See [Research Guidelines](docs/en/research-guidelines.md), [Contributing](CONTRIBUTING.md), and [Provenance and Licensing](docs/en/legal/provenance-and-licenses.md).
+不得提交保密、泄露、私有或其它未公开工程信息。第三方资产必须具备可兼容的权利和来源说明。
 
-## Primary upstream references
+详见：[研究规范](docs/zh-CN/research-guidelines.md)、[贡献指南](CONTRIBUTING.zh-CN.md)、[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)。
 
-- https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck_rl
-- https://pollen-robotics.com/microduck/
-- https://pollen-robotics.com/microduck/press-kit/
+## 项目边界
+
+OpenMicroDuck 是独立、非官方的研究与资料项目。官方功能、社区报告、模型推导与本项目实测分别标注；复刻指南不等于整机已经通过验证。第三方署名与许可集中见[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)。

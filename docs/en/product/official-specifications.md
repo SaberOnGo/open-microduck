@@ -1,5 +1,7 @@
 # Official Microduck Specifications
 
+> September 18 clarification: the Press Kit wording below must not be generalized to every board. A public RPI Robot HAT project exists; it does not establish a complete open robot design. See [replica implementation](../hardware/replica-integration-guide.md).
+
 **English** | [简体中文](../../zh-CN/product/official-specifications.md)
 
 > Source status: **official product specification**. Last checked: **2026-08-31**.

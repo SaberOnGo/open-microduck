@@ -1,6 +1,6 @@
 # 为 OpenMicroDuck 贡献
 
-[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
+[English](CONTRIBUTING.en.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
 OpenMicroDuck 欢迎**适合公开、来源明确、可以复现**的 Microduck 研究：文档修正、实测、协议观察、仿真验证、公开模型分析、社区项目索引以及独立可复现工具。
 
@@ -45,3 +45,7 @@ OpenMicroDuck 欢迎**适合公开、来源明确、可以复现**的 Microduck 
 ## 许可证
 
 OpenMicroDuck 目前尚未选择仓库统一许可证。第三方资料继续适用各自许可证和限制。贡献者应确保自己有权公开提交相应内容。
+
+## 默认语言与来源管理
+
+简体中文为默认入口，英文版使用 `.en.md` 或 `docs/en/`。社区来源的作者、地址、固定版本和许可集中维护在[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)；技术页使用编号和证据标签。必须随文件保留的版权和许可声明不得删除。

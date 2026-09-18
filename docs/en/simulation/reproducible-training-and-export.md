@@ -1,5 +1,7 @@
 # Reproducible Training and ONNX Export
 
+> September 18 update: see [latest progress](../upstream/latest-progress.md). Older tutorial snapshots remain version-specific. The current RL project requires Python 3.12 (`>=3.12,<3.13`), not Python 3.13.
+
 **English** | [简体中文](../../zh-CN/simulation/reproducible-training-and-export.md)
 
 > Primary source: official `pollen-robotics/microduck_rl` repository. This page explains the public workflow; it does not replace upstream instructions.

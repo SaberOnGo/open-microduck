@@ -2,6 +2,9 @@
 
 [English](../en/README.md) | **简体中文**
 
+
+[最新进展：手机控制、主线仿真、多机环境](upstream/latest-progress.md)
+
 OpenMicroDuck 的文档分成两类：
 
 1. 先让普通读者快速看懂 Microduck；
@@ -83,3 +86,5 @@ OpenMicroDuck 的文档分成两类：
 参数参考页可以保留详细表格，但第一部分必须让普通读者不查术语也能大致看懂。
 
 核心官方来源最近一次核对：**2026-09-03**。社区仓库检索快照仍为 **2026-08-31**。
+
+- [复刻实施指南：选型、装配、电控与验收](hardware/replica-integration-guide.md)

@@ -1,5 +1,7 @@
 # Microduck 官方规格基线
 
+> 2026-09-18 补充：下文 Press Kit 表述不能覆盖全部板卡。RPI Robot HAT 已有公开工程；完整整机资料仍不能据此认定开放。详见[复刻实施指南](../hardware/replica-integration-guide.md)。
+
 [English](../../en/product/official-specifications.md) | **简体中文**
 
 > 来源等级：**官方产品规格**。最近核对：**2026-08-31**。

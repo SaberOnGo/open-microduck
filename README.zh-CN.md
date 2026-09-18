@@ -1,16 +1,24 @@
 # OpenMicroDuck
 
-<p align="center"><strong>🌐 Language / 语言</strong></p>
-<p align="center">
-  <a href="README.md"><img src="https://img.shields.io/badge/ENGLISH-1f6feb?style=for-the-badge" alt="English" height="44"></a>&nbsp;&nbsp;
-  <a href="README.zh-CN.md"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-d73a49?style=for-the-badge" alt="简体中文" height="44"></a>
-</p>
+**简体中文（默认）** | [English](README.en.md)
 
-**独立、非官方的 Microduck 研究、逆向分析、仿真与技术资料整理项目。**
+**从浏览器里的第一步，到桌面上的双足机器人。**
 
-OpenMicroDuck 把已经公开的 Microduck 资料整理成能真正使用的参考：机器人由什么组成、软件怎么配合、运动 AI 怎么训练和部署、哪些细节已经确认、哪些仍然未知。
+Microduck 中文学习与复刻指南：在线体验、软件控制、强化学习、机械装配和电控调试。
 
-> OpenMicroDuck 与 Pollen Robotics、Hugging Face 不存在官方隶属或授权关系。本项目不声称 Microduck 是开源硬件。公开资料表明其软件栈开放，但完整量产机械和电子设计文件并未作为开源硬件发布。
+在这里，你可以找到按步骤整理的入门路线、参数表和复刻检查清单，也能跟进官方软件的新能力。
+
+**[开始体验](docs/zh-CN/getting-started/choose-your-path.md) · [最新进展](docs/zh-CN/upstream/latest-progress.md) · [动手复刻](docs/zh-CN/hardware/replica-integration-guide.md) · [文档目录](docs/zh-CN/README.md)**
+
+## 最新进展 · 2026-09-18
+
+| 值得尝试 | 有什么变化 |
+|---|---|
+| 手机控制 | 官方已发布 daemon-v0.14.1，补齐手机起立与策略启动入口，修复手柄重连问题 |
+| 没有真机也能开发 | 真实控制软件接 MuJoCo 已进入官方主线，可继续探索多机仿真和模拟摄像头 |
+| 自己组装一只 | 新增舵机路线对比、HAT 电控边界、分阶段验收和训练前数据清单 |
+
+功能状态、环境要求和验证范围见[进展详情](docs/zh-CN/upstream/latest-progress.md)。
 
 ## 30 秒在线体验：不用安装
 
@@ -64,6 +72,8 @@ ToF ────► 障碍物几何算法 ────────┼──► �
 ## 文档入口
 
 ### 硬件
+
+- [复刻实施指南：选型、装配、电控与验收](docs/zh-CN/hardware/replica-integration-guide.md)
 
 - [硬件参数总表](docs/zh-CN/hardware/parameter-reference.md)
 - [结构与装配地图](docs/zh-CN/hardware/structure-and-assembly-map.md)
@@ -122,9 +132,6 @@ OpenMicroDuck 会区分：
 
 详见：[研究规范](docs/zh-CN/research-guidelines.md)、[贡献指南](CONTRIBUTING.zh-CN.md)、[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)。
 
-## 主要上游资料
+## 项目边界
 
-- https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck_rl
-- https://pollen-robotics.com/microduck/
-- https://pollen-robotics.com/microduck/press-kit/
+OpenMicroDuck 是独立、非官方的研究与资料项目。官方功能、社区报告、模型推导与本项目实测分别标注；复刻指南不等于整机已经通过验证。第三方署名与许可集中见[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)。

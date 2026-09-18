@@ -2,11 +2,11 @@
 
 > **不是 Microduck 官方 BOM。** 本文记录第三方根据公开 MJCF/STL/源码可复现推导出的结果，量产硬件可能不同。
 
-主要社区来源：https://github.com/fanhao375/microduck-replica
+主要社区来源：[社区研究 C01](../legal/provenance-and-licenses.md)
 
 ## 为什么单独放一篇
 
-Pollen Robotics 没有公开生产机械/电子 BOM。独立项目 `microduck-replica` 根据公开仿真网格和官方源码反推装配与采购信息。这些结果很有研究价值，但 OpenMicroDuck 将其与 [公开硬件清单](public-bom.md) 分开，防止“模型推导值”被误认为官方制造数据。
+Pollen Robotics 没有公开生产机械/电子 BOM。独立项目 社区重建研究（C01） 根据公开仿真网格和官方源码反推装配与采购信息。这些结果很有研究价值，但 OpenMicroDuck 将其与 [公开硬件清单](public-bom.md) 分开，防止“模型推导值”被误认为官方制造数据。
 
 ## 模型推导的整机快照
 
@@ -81,7 +81,7 @@ Pollen Robotics 没有公开生产机械/电子 BOM。独立项目 `microduck-re
 | ToF 软件支持 | VL53L5CX / VL53L8CX | 官方源码；最终量产料号未冻结 |
 | 当前音频开发路径 | TLV320AIC3104 | 官方源码，开发路径 |
 | 产品电池 | 可拆 NP-F550，2600 mAh | 官方产品规格 |
-| 自制板接口功能 | 可根据 runtime 和模型推断 bus bridge / Pi-HAT 类功能 | 官方公开信息 + 社区重建；没有官方生产原理图/BOM |
+| 自制板接口功能 | 可根据 runtime 和模型推断 bus bridge / Pi-HAT 类功能 | 官方公开信息 + 社区重建；RPI Robot HAT 已公开板级工程/BOM；整机 BOM 与 IMU 桥另行确认 |
 
 ## PCB / 模型几何说明
 
@@ -91,7 +91,7 @@ OpenMicroDuck 不包含任何未公开原理图、PCB 设计文件、Gerber 或�
 
 ## 如何复现社区分析
 
-`microduck-replica` 不仅提供结论，也提供脚本：从官方 upstream 获取公开 RL 资产、应用 MJCF transform、生成装配/爆炸视图、导出变换后的 STL，并扫描孔几何。
+社区重建研究（C01） 不仅提供结论，也提供脚本：从官方 upstream 获取公开 RL 资产、应用 MJCF transform、生成装配/爆炸视图、导出变换后的 STL，并扫描孔几何。
 
 如果需要精确模型数据，建议固定 upstream commit 后重新运行脚本，而不是把某次分析结果当成永久规格。
 
@@ -101,6 +101,10 @@ OpenMicroDuck 不包含任何未公开原理图、PCB 设计文件、Gerber 或�
 
 参见：
 
-- https://github.com/fanhao375/microduck-replica
+- [社区研究 C01](../legal/provenance-and-licenses.md)
 - [来源与许可证](../legal/provenance-and-licenses.md)
 - [机械结构](mechanical-structure.md)
+
+## 2026-09-18 补充
+
+上述模型推导不是改型样机实测。HAT 公开工程、HD-1910 适配、分阶段验收与训练前数据见[复刻实施指南](replica-integration-guide.md)。本页社区改编内容的署名与 CC BY-NC-SA 4.0 许可见[来源与许可证](../legal/provenance-and-licenses.md)。

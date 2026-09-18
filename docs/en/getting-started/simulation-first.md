@@ -165,17 +165,14 @@ right leg (5 joints)
 
 That is the 14-action locomotion tree. The physical runtime has a 15th mouth/beak motor that is controlled separately.
 
-## Optional next step: run the real control stack against a MuJoCo body
 
-The current `microduck_rl/develop` snapshot also contains `duck-body`, a TCP-served MuJoCo body that accepts a custom scene:
+## Current mainline: real control stack simulation
 
-```bash
-uv run duck-body --scene path/to/scene.xml
-```
+As of September 18, `robotd --sim HOST:PORT` is on official `main`. `scripts/duck-sim` connects the real control loop, policies and IPC to MuJoCo bodies, with multi-duck containers and simulated sensors.
 
-The matching `robotd --sim HOST:PORT` implementation is currently on the official public `pollen-robotics/microduck` branch `sim-remote-io`, **not on `main` as of 2026-09-03**.
+This checks control software, not physical buses, BLE radios or device drivers. OpenMicroDuck checked source and documentation but has not executed these new paths.
 
-This is an upstream experimental path rather than a stable release feature. It is especially useful when the research question is “keep the Microduck software contract but change physical-model parameters.” See [Hardware Variant Simulation](../simulation/hardware-variant-simulation.md).
+[最新进展 / Latest progress](../upstream/latest-progress.md)
 
 ## The easiest training experiment comes second
 
@@ -280,4 +277,4 @@ After completing this page:
 - https://github.com/pollen-robotics/microduck_rl/blob/develop/AGENTS.md
 - https://github.com/pollen-robotics/microduck_rl/blob/develop/scripts/infer_policy.py
 - https://github.com/pollen-robotics/microduck
-- https://github.com/pollen-robotics/microduck/tree/sim-remote-io
+- https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md

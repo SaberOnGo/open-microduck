@@ -1,5 +1,7 @@
 # 我有官方 Microduck：普通用户从哪里开始
 
+> 2026-09-18 更新：功能与版本入口见[最新进展](../upstream/latest-progress.md)。下文旧教程快照仍按原版本理解；当前 RL 工程要求 Python 3.12（`>=3.12,<3.13`），不默认适用本机 Python 3.13。
+
 [English](../../en/getting-started/official-robot-owner.md) | **简体中文**
 
 > 这页面向购买官方 Microduck 的用户。它不是研究样机的装配或首次通电教程。

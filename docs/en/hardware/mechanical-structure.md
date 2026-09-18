@@ -95,7 +95,7 @@ The exact file count depends on which upstream snapshot and variant is being cou
 
 ## Community assembly reconstruction
 
-### `fanhao375/microduck-replica`
+### Community research C01
 
 This project uses the official MJCF transforms and public STL assets to produce:
 
@@ -106,19 +106,19 @@ This project uses the official MJCF transforms and public STL assets to produce:
 - hole-feature analysis for approximate fastener reconstruction;
 - bearing and structural feature notes.
 
-Repository: https://github.com/fanhao375/microduck-replica
+Repository: [Community research C01](../../zh-CN/legal/provenance-and-licenses.md)
 
 Its outputs are **third-party reconstructions**, not official manufacturing drawings.
 
-### `boris721/microduck-3d`
+### Community research C25
 
 This project catalogs public Microduck simulation meshes, kinematic trees, combined models, and walking/roller variants.
 
-Repository: https://github.com/boris721/microduck-3d
+Repository: [Community research C25](../../zh-CN/legal/provenance-and-licenses.md)
 
 ## Fastener reconstruction
 
-The `microduck-replica` project performs geometric hole analysis over public mesh assets and concludes that the structure is predominantly based on an **M2-class fastener system**. It identifies clusters of hole diameters consistent with M2 clearance/counterbore/tapping features and derives approximate purchase quantities.
+The community reconstruction (C01) project performs geometric hole analysis over public mesh assets and concludes that the structure is predominantly based on an **M2-class fastener system**. It identifies clusters of hole diameters consistent with M2 clearance/counterbore/tapping features and derives approximate purchase quantities.
 
 This is useful evidence for understanding the public model geometry, but it is **not an official screw BOM**. Mesh simplification, print/manufacturing tolerances, inserts, hidden features, and production revisions can change the real assembly.
 
@@ -154,7 +154,7 @@ That is enough to reconstruct a high-quality **simulation assembly description**
 
 ## Community sources
 
-- https://github.com/fanhao375/microduck-replica
-- https://github.com/boris721/microduck-3d
+- [Community research C01](../../zh-CN/legal/provenance-and-licenses.md)
+- [Community research C25](../../zh-CN/legal/provenance-and-licenses.md)
 
 See [public-bom.md](public-bom.md) for component evidence levels, [Hardware Variant Simulation](../simulation/hardware-variant-simulation.md) for changing physical parameters while preserving the software contract, and [Provenance and Licensing](../legal/provenance-and-licenses.md) before redistributing upstream or derivative 3D assets.

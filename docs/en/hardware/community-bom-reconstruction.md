@@ -2,15 +2,15 @@
 
 > **Not an official Microduck BOM.** This page records reproducible third-party conclusions derived from public MJCF/STL/source assets. Production hardware may differ.
 
-Primary community source: https://github.com/fanhao375/microduck-replica
+Primary community source: [Community research C01](../../zh-CN/legal/provenance-and-licenses.md)
 
 ## Why this page is separate
 
-Pollen Robotics has not published a production mechanical/electronic BOM. The independent `microduck-replica` project analyzes the public simulation meshes and official software to infer assembly and purchasing information. These results are useful for research, but OpenMicroDuck keeps them separate from [the public-source inventory](public-bom.md) so model-derived estimates are not mistaken for official manufacturing data.
+Pollen Robotics has not published a production mechanical/electronic BOM. The independent community reconstruction (C01) project analyzes the public simulation meshes and official software to infer assembly and purchasing information. These results are useful for research, but OpenMicroDuck keeps them separate from [the public-source inventory](public-bom.md) so model-derived estimates are not mistaken for official manufacturing data.
 
 ## Model-derived assembly snapshot
 
-For the upstream model snapshot analyzed by `microduck-replica`, the project reports approximately:
+For the upstream model snapshot analyzed by community reconstruction (C01), the project reports approximately:
 
 | Property | Community-derived result |
 |---|---:|
@@ -83,7 +83,7 @@ Combining facts that can be checked in official source with the community recons
 | ToF software support | VL53L5CX and VL53L8CX | official source; final production part unresolved |
 | Audio development path | TLV320AIC3104 | official source, development path |
 | Battery product spec | removable NP-F550, 2600 mAh | official product spec |
-| Custom board interfaces | bus bridge / Pi-HAT-style functions can be inferred from runtime and model assets | public-source/community reconstruction; no official production schematic/BOM |
+| Custom board interfaces | bus bridge / Pi-HAT-style functions can be inferred from runtime and model assets | public-source/community reconstruction; public HAT board files exist (H01), while the complete robot BOM and IMU bridge remain separate |
 
 ## Board and model geometry notes
 
@@ -103,6 +103,10 @@ The community repository states that its analysis scripts and its derived CAD/im
 
 See:
 
-- https://github.com/fanhao375/microduck-replica
+- [Community research C01](../../zh-CN/legal/provenance-and-licenses.md)
 - [Provenance and licensing](../legal/provenance-and-licenses.md)
 - [Mechanical structure](mechanical-structure.md)
+
+## 2026-09-18 update
+
+Model inference is not measurement of a modified robot. See the [implementation guide](replica-integration-guide.md) for public HAT files, HD-1910 adaptation, staged acceptance and training data. Attribution and CC BY-NC-SA 4.0 terms for community adaptations are recorded in [Sources and licenses](../legal/provenance-and-licenses.md).

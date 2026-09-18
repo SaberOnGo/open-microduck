@@ -1,51 +1,51 @@
-# Contributing to OpenMicroDuck
+# 为 OpenMicroDuck 贡献
 
-[English](CONTRIBUTING.md) | [简体中文](CONTRIBUTING.zh-CN.md)
+[English](CONTRIBUTING.en.md) | [简体中文](CONTRIBUTING.zh-CN.md)
 
-OpenMicroDuck welcomes **public, source-backed, reproducible** research about Microduck: documentation corrections, measurements, protocol observations, simulation validation, model analysis, community-project references, and independently reproducible tooling.
+OpenMicroDuck 欢迎**适合公开、来源明确、可以复现**的 Microduck 研究：文档修正、实测、协议观察、仿真验证、公开模型分析、社区项目索引以及独立可复现工具。
 
-## Before contributing
+## 提交前请阅读
 
-Please read:
+- [研究规范](docs/zh-CN/research-guidelines.md)
+- [资料来源与证据地图](docs/zh-CN/sources.md)
+- [来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)
+- [免责声明](DISCLAIMER.zh-CN.md)
 
-- [English research guidelines](docs/en/research-guidelines.md)
-- [Sources and evidence](docs/en/sources.md)
-- [Provenance and licensing](docs/en/legal/provenance-and-licenses.md)
-- [Disclaimer](DISCLAIMER.md)
+## 欢迎的贡献
 
-## Useful contributions
+- 有官方来源支持的技术修正；
+- 在公开取得的硬件上进行的可复现实测；
+- 带测试条件的公开协议观察；
+- 对公开模型自行制作的示意图和分析；
+- 与 upstream 对比的仿真/RL 验证；
+- 带 provenance、状态说明的公开社区项目链接；
+- 清楚区分官方事实、观察、推导与假设的文档。
 
-Examples include:
+## 禁止提交
 
-- corrections backed by official sources;
-- reproducible measurements on publicly obtained hardware;
-- public protocol observations with test conditions;
-- independently created diagrams or analyses of public models;
-- simulation/RL validation against upstream behavior;
-- links to relevant public community projects with provenance and status notes;
-- documentation that clearly separates official facts, observation, inference, and assumptions.
+- 保密、泄露、私有或其它未公开项目资料；
+- 未经授权获得的专有 CAD、PCB、原理图、固件、内部文档或制造文件；
+- 与本公开研究项目无关的私有工程资料；
+- 没有兼容许可证和 attribution 的第三方代码/资产；
+- secret、credential、设备 key、个人数据或账号资料；
+- 把社区推导包装成官方确认事实的内容。
 
-## Do not submit
+## 测量报告
 
-- confidential, leaked, private, or otherwise non-public project information;
-- proprietary CAD, PCB, schematics, firmware, internal documentation, or manufacturing files obtained without authorization;
-- unrelated private engineering work;
-- third-party code/assets without compatible licensing and attribution;
-- secrets, credentials, device keys, personal data, or account information;
-- claims presented as official facts when they are only community inference.
+适用时请记录硬件 revision、软件/固件版本、source commit、仪器、测试条件、单位、样本数、不确定度以及原始数据位置。
 
-## Measurement reports
+## 来源冲突
 
-Where relevant, include hardware revision, firmware/software version, source commit, equipment, conditions, units, sample count, uncertainty, and raw-data location.
+如果两个公开来源冲突，应保留冲突并明确各自对应的 revision/来源。不能把仿真模型推导值静默改写成量产产品规格。
 
-## Source conflicts
+## 多语言贡献
 
-If two public sources disagree, preserve the disagreement and identify which revision/source each claim belongs to. Do not silently rewrite a model-derived value as a production specification.
+目前维护英文和简体中文。未来语言应尽量镜像相同主题结构，并保持证据强度一致：“推导”不能在翻译中变成“已确认”。
 
-## Translation contributions
+## 许可证
 
-English and Simplified Chinese are currently maintained. Future languages should mirror the same topic hierarchy where practical and must preserve evidence strength: “inferred” must not become “confirmed” during translation.
+OpenMicroDuck 目前尚未选择仓库统一许可证。第三方资料继续适用各自许可证和限制。贡献者应确保自己有权公开提交相应内容。
 
-## Licensing
+## 默认语言与来源管理
 
-OpenMicroDuck does not yet have a repository-wide license. Third-party materials retain their own licenses and restrictions. Contributors are responsible for ensuring they have the right to submit their contribution.
+简体中文为默认入口，英文版使用 `.en.md` 或 `docs/en/`。社区来源的作者、地址、固定版本和许可集中维护在[来源与许可证](docs/zh-CN/legal/provenance-and-licenses.md)；技术页使用编号和证据标签。必须随文件保留的版权和许可声明不得删除。
