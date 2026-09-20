@@ -1,0 +1,16 @@
+{
+  "edition": "全章试读初稿 v0.1.1",
+  "manuscript_documents": 22,
+  "images_including_cover": 8,
+  "chinese_characters": 25799,
+  "outputs": {
+    "microduck-first-steps-v0.1.1.epub": {
+      "bytes": 976048,
+      "sha256": "e5347dd6bf620972fd1d41dbecca632601313d6d60f034f9f6283b450df0da02"
+    },
+    "microduck-first-steps-v0.1.1.html": {
+      "bytes": 1370620,
+      "sha256": "24e57d0c8292c2974cd5b05a2054ffc2109fc06dfa99e26ef34883cfb51ba44b"
+    }
+  }
+}

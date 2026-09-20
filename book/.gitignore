@@ -1,0 +1,6 @@
+# Reader editions are intentional deliverables, unlike general build output.
+!dist/
+dist/*
+!dist/*.epub
+!dist/*.html
+!dist/build-report.json

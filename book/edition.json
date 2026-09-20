@@ -1,0 +1,19 @@
+{
+  "title": "让小鸭子迈出第一步",
+  "subtitle": "从认识 Microduck 到理解、制作与训练双足机器人",
+  "edition": "全章试读初稿 v0.1.1",
+  "language": "zh-CN",
+  "creator": "OpenMicroDuck 书稿项目",
+  "identifier": "urn:openmicroduck:book:first-steps:0.1.1",
+  "modified": "2026-09-20T00:00:00Z",
+  "chapters": [
+    "00-preface.md", "01-first-step.md", "02-body-in-simulation.md",
+    "03-learning-to-walk.md", "04-before-shopping.md", "05-one-joint.md",
+    "06-building-a-body.md", "07-sensing-balance.md", "08-learning-to-stop.md",
+    "09-inside-a-second.md", "10-a-goal-worth-learning.md", "11-crossing-into-reality.md",
+    "12-making-failure-useful.md", "13-a-small-new-skill.md", "14-sharing-the-work.md",
+    "15-letting-go.md", "appendix-a-search-cards.md", "appendix-b-glossary.md",
+    "appendix-c-reading-and-experiments.md", "appendix-d-workbook.md",
+    "references.md", "appendix-f-edition-notes.md"
+  ]
+}

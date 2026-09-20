@@ -1,0 +1,3 @@
+# Preserve reader-file hashes on Windows checkouts as well as in Git objects.
+dist/*.html -text
+dist/*.epub -text

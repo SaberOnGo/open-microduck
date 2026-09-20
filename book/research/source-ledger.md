@@ -46,3 +46,17 @@ S06 自述站立调试进展不能升级为本书 RL 行走验证。S07 的路�
 ## 本轮没有取得的证据
 
 没有机器人实物、作者亲历日志、训练输出、视频操作回放或完整复现 BOM。没有联系社区作者，没有取得额外商业出版授权。后续任务见编辑目录的证据清单。
+
+## 全章试读版补充来源（2026-09-20）
+
+| 读者编号 | 精确来源 | 使用范围 |
+|---|---|---|
+| 8 | [固定 IMU 实现](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/duck-control/src/imu.rs) | 指认实际数据解码通路，不复制寄存器实现 |
+| 9 | [固定架构文档](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/design/architecture.md) | 运动、配置、媒体和更新职责分离 |
+| 10 | [固定仿真说明](https://github.com/pollen-robotics/microduck/blob/344925c9f8fa031f85428a305b1e8ec2eaae29c1/docs/robot/simulation.md) | 运行服务连接模拟身体；串口等驱动仍需硬件验证 |
+| 11 | [ST 数据手册](https://www.st.com/resource/en/datasheet/lsm6dsv16x.pdf) | DS13510 Rev 4，器件角色；未读取模块引脚或编造供电接法 |
+| 12 | [固定导出入口](https://github.com/pollen-robotics/microduck_rl/blob/cb70b792312d559a4da09064d92009079671815f/scripts/export.py) | 配合该版本 README 的导出与归一化说明 |
+| 13 | [Rhoban BAM](https://github.com/Rhoban/bam) | 项目用途：执行器辨识与摩擦模型；不引入版本敏感参数 |
+| 14 | [MuJoCo Overview](https://mujoco.readthedocs.io/en/stable/overview.html) | 仿真与模型的背景，不给出未经核对的安装指令 |
+
+第六至十五章以独立教学解释为主。没有复述社区故障日志作为自己的故事，没有用文档说明冒充运行结果。第十三章新增离线程序，实际执行证据与机器人仿真、训练或硬件验证分别记录。
